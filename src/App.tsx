@@ -1,20 +1,37 @@
+import type { ComponentType } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { ComingSoon } from "./components/layout/ComingSoon";
+import { AmpPage } from "./features/amp/AmpPage";
+import { LibraryPage } from "./features/library/LibraryPage";
+import { MetronomePage } from "./features/metronome/MetronomePage";
 import { MODULES } from "./features/registry";
+import { TabsPage } from "./features/tabs/TabsPage";
+import { TunerPage } from "./features/tuner/TunerPage";
+
+const PAGES: Record<string, ComponentType> = {
+  library: LibraryPage,
+  tabs: TabsPage,
+  metronome: MetronomePage,
+  tuner: TunerPage,
+  amp: AmpPage,
+};
 
 export default function App() {
   return (
     <HashRouter>
       <Routes>
         <Route element={<AppShell />}>
-          {MODULES.map((module) => (
-            <Route
-              key={module.id}
-              path={module.path}
-              element={<ComingSoon module={module} />}
-            />
-          ))}
+          {MODULES.map((module) => {
+            const Page = PAGES[module.id];
+            return (
+              <Route
+                key={module.id}
+                path={module.path}
+                element={Page ? <Page /> : <ComingSoon module={module} />}
+              />
+            );
+          })}
         </Route>
       </Routes>
     </HashRouter>

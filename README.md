@@ -35,6 +35,12 @@ npm install
 npm run tauri dev
 ```
 
+Para correr las pruebas:
+
+```bash
+npm test
+```
+
 Para generar el instalador:
 
 ```bash
