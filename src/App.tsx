@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { ComingSoon } from "./components/layout/ComingSoon";
 import { AmpPage } from "./features/amp/AmpPage";
+import { LessonsPage } from "./features/lessons/LessonsPage";
 import { LibraryPage } from "./features/library/LibraryPage";
 import { MetronomePage } from "./features/metronome/MetronomePage";
 import { MODULES } from "./features/registry";
@@ -16,6 +17,7 @@ const PAGES: Record<string, ComponentType> = {
   metronome: MetronomePage,
   tuner: TunerPage,
   amp: AmpPage,
+  lessons: LessonsPage,
 };
 
 export default function App() {

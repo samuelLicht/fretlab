@@ -3,6 +3,8 @@ import { inTauri } from "./platform";
 import type {
   AmpPresetInput,
   AmpPresetRecord,
+  LessonProgress,
+  LessonProgressInput,
   Song,
   SongInput,
   TabFile,
@@ -181,3 +183,23 @@ export const presetsRepo: Repository<AmpPresetRecord, AmpPresetInput> = inTauri(
       }),
     })
   : localRepository<AmpPresetRecord, AmpPresetInput>("presets");
+
+export const lessonProgressRepo: Repository<LessonProgress, LessonProgressInput> = inTauri()
+  ? sqlRepository<LessonProgress, LessonProgressInput>({
+      table: "lesson_progress",
+      touchesUpdatedAt: true,
+      columns: {
+        lessonId: "lesson_id",
+        status: "status",
+        bestBpm: "best_bpm",
+      },
+      fromRow: (r) => ({
+        id: Number(r.id),
+        lessonId: str(r.lesson_id),
+        status: str(r.status) === "mastered" ? "mastered" : "learning",
+        bestBpm: numOrNull(r.best_bpm),
+        createdAt: str(r.created_at),
+        updatedAt: str(r.updated_at),
+      }),
+    })
+  : localRepository<LessonProgress, LessonProgressInput>("lesson-progress");

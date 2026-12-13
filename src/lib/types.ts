@@ -41,3 +41,16 @@ export interface AmpPresetRecord {
 }
 
 export type AmpPresetInput = Omit<AmpPresetRecord, "id" | "createdAt" | "updatedAt">;
+
+export type LessonStatus = "learning" | "mastered";
+
+export interface LessonProgress {
+  id: number;
+  lessonId: string;
+  status: LessonStatus;
+  bestBpm: number | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type LessonProgressInput = Omit<LessonProgress, "id" | "createdAt" | "updatedAt">;
