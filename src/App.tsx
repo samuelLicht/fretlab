@@ -4,6 +4,7 @@ import { AppShell } from "./components/layout/AppShell";
 import { ComingSoon } from "./components/layout/ComingSoon";
 import { AmpPage } from "./features/amp/AmpPage";
 import { ConnectorPage } from "./features/connector/ConnectorPage";
+import { EnglishPage } from "./features/english/EnglishPage";
 import { LessonsPage } from "./features/lessons/LessonsPage";
 import { LibraryPage } from "./features/library/LibraryPage";
 import { MetronomePage } from "./features/metronome/MetronomePage";
@@ -24,6 +25,7 @@ const PAGES: Record<string, ComponentType> = {
   lessons: LessonsPage,
   connector: ConnectorPage,
   visualizer: VisualizerPage,
+  english: EnglishPage,
 };
 
 export default function App() {

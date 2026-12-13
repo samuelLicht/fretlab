@@ -10,14 +10,23 @@ Hecha con **Tauri 2**, **React + TypeScript**, **Tailwind CSS** y **SQLite**.
 | --- | --- | --- |
 | 1 | Biblioteca | Canciones con sus tablaturas, enlaces y presets |
 | 1 | Tablaturas | Abre Guitar Pro y MusicXML y los reproduce con MIDI (alphaTab) |
-| 1 | Metrónomo | Tempo preciso con acentos y compases |
+| 1 | Metrónomo | Tempo preciso con acentos, subdivisiones y tap tempo |
 | 1 | Afinador | Afinación por micrófono |
 | 1 | Ampli | Presets del Fender Champion II 25, exportables como archivo |
-| 2 | Práctica | Sesión diaria de 1 hora por bloques y racha de días |
-| 2 | Lecciones | Power chords, palm mute, pentatónica y más |
+| 2 | Editor de tabs | Escribe tus propias tabs en alphaTex con vista previa y reproducción |
+| 2 | Lecciones | 11 lecciones con tempo objetivo, progreso y tono sugerido para el ampli |
+| 2 | Práctica | Rutina diaria de 1 hora por bloques, racha de días y calendario |
 | 3 | Conector | Link de Spotify o YouTube → canción y artista → búsqueda de la tablatura |
-| 4 | Visualizador | Formas 3D que reaccionan al audio (three.js) |
-| 5 | Inglés | Vocabulario musical, ejercicios y misiones |
+| 4 | Visualizador | Orbe, anillo y partículas 3D que reaccionan al micrófono o a un archivo (three.js) |
+| 5 | Inglés | Tarjetas con repaso espaciado, quiz, dictado, completar frases, conversaciones y misiones diarias |
+
+### Conector y Spotify
+
+Los links de YouTube funcionan sin configurar nada. Para Spotify, la app lee el título de la canción; si además quieres el artista exacto, crea una app gratuita en el [panel de desarrolladores de Spotify](https://developer.spotify.com/dashboard) y pega su Client ID y Client Secret en el conector. Se guardan solo en tu equipo.
+
+### Inglés
+
+La pronunciación usa las voces del sistema. En Windows puedes agregar una voz en inglés en Configuración → Hora e idioma → Voz.
 
 ## Requisitos (Windows)
 
