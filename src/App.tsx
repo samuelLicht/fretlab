@@ -10,6 +10,7 @@ import { MetronomePage } from "./features/metronome/MetronomePage";
 import { PracticePage } from "./features/practice/PracticePage";
 import { MODULES } from "./features/registry";
 import { TabEditorPage } from "./features/tabs/TabEditorPage";
+import { VisualizerPage } from "./features/visualizer/VisualizerPage";
 import { TabsPage } from "./features/tabs/TabsPage";
 import { TunerPage } from "./features/tuner/TunerPage";
 
@@ -22,6 +23,7 @@ const PAGES: Record<string, ComponentType> = {
   practice: PracticePage,
   lessons: LessonsPage,
   connector: ConnectorPage,
+  visualizer: VisualizerPage,
 };
 
 export default function App() {
