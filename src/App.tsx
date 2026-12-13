@@ -6,6 +6,7 @@ import { AmpPage } from "./features/amp/AmpPage";
 import { LibraryPage } from "./features/library/LibraryPage";
 import { MetronomePage } from "./features/metronome/MetronomePage";
 import { MODULES } from "./features/registry";
+import { TabEditorPage } from "./features/tabs/TabEditorPage";
 import { TabsPage } from "./features/tabs/TabsPage";
 import { TunerPage } from "./features/tuner/TunerPage";
 
@@ -22,6 +23,7 @@ export default function App() {
     <HashRouter>
       <Routes>
         <Route element={<AppShell />}>
+          <Route path="/tabs/editor/:id?" element={<TabEditorPage />} />
           {MODULES.map((module) => {
             const Page = PAGES[module.id];
             return (
