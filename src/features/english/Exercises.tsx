@@ -4,7 +4,7 @@ import { Button } from "../../components/ui/Button";
 import { TextInput } from "../../components/ui/Field";
 import { GlassCard } from "../../components/ui/GlassCard";
 import { diffWords, sameAnswer, wordAccuracy } from "./answers";
-import { makeGap, makeQuiz, shuffle, type GapQuestion, type QuizQuestion } from "./exercises";
+import { makeGap, makeQuiz, shuffle, type GapQuestion, type QuizQuestion } from "./questions";
 import { speak, speechAvailable } from "./speech";
 import { BOX_INTERVALS, deckSummary, dueQueue } from "./srs";
 import type { EnglishStore } from "./useEnglishStore";

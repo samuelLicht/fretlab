@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diffWords, normalizeAnswer, sameAnswer, wordAccuracy } from "./answers";
 import { DIALOGUES, maxScore } from "./dialogues";
-import { makeGap, makeQuiz } from "./exercises";
+import { makeGap, makeQuiz } from "./questions";
 import { addMissionProgress, claimMission, EMPTY_PROGRESS, levelFor, missionsForDay } from "./missions";
 import { BOX_INTERVALS, dueQueue, review, shiftDay } from "./srs";
 import { VOCABULARY } from "./vocabulary";
