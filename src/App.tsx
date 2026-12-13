@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { ComingSoon } from "./components/layout/ComingSoon";
 import { AmpPage } from "./features/amp/AmpPage";
+import { ConnectorPage } from "./features/connector/ConnectorPage";
 import { LessonsPage } from "./features/lessons/LessonsPage";
 import { LibraryPage } from "./features/library/LibraryPage";
 import { MetronomePage } from "./features/metronome/MetronomePage";
@@ -20,6 +21,7 @@ const PAGES: Record<string, ComponentType> = {
   amp: AmpPage,
   practice: PracticePage,
   lessons: LessonsPage,
+  connector: ConnectorPage,
 };
 
 export default function App() {

@@ -2,7 +2,9 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Permisos de la ventana principal",
-  "windows": ["main"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
     "opener:default",
@@ -18,6 +20,23 @@
     "fs:allow-read-file",
     "fs:allow-read-text-file",
     "fs:allow-write-file",
-    "fs:allow-write-text-file"
+    "fs:allow-write-text-file",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://www.youtube.com/oembed*"
+        },
+        {
+          "url": "https://open.spotify.com/oembed*"
+        },
+        {
+          "url": "https://accounts.spotify.com/api/token"
+        },
+        {
+          "url": "https://api.spotify.com/v1/tracks/*"
+        }
+      ]
+    }
   ]
 }
