@@ -42,6 +42,25 @@ export interface AmpPresetRecord {
 
 export type AmpPresetInput = Omit<AmpPresetRecord, "id" | "createdAt" | "updatedAt">;
 
+export interface PracticeBlockLog {
+  name: string;
+  plannedSec: number;
+  doneSec: number;
+}
+
+export interface PracticeSession {
+  id: number;
+  /** Fecha y hora local de inicio en ISO 8601. */
+  startedAt: string;
+  durationSec: number;
+  /** JSON con la lista de bloques (PracticeBlockLog[]). */
+  blocks: string;
+  notes: string;
+  createdAt: string;
+}
+
+export type PracticeSessionInput = Omit<PracticeSession, "id" | "createdAt">;
+
 export type LessonStatus = "learning" | "mastered";
 
 export interface LessonProgress {

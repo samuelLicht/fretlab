@@ -6,6 +6,7 @@ import { AmpPage } from "./features/amp/AmpPage";
 import { LessonsPage } from "./features/lessons/LessonsPage";
 import { LibraryPage } from "./features/library/LibraryPage";
 import { MetronomePage } from "./features/metronome/MetronomePage";
+import { PracticePage } from "./features/practice/PracticePage";
 import { MODULES } from "./features/registry";
 import { TabEditorPage } from "./features/tabs/TabEditorPage";
 import { TabsPage } from "./features/tabs/TabsPage";
@@ -17,6 +18,7 @@ const PAGES: Record<string, ComponentType> = {
   metronome: MetronomePage,
   tuner: TunerPage,
   amp: AmpPage,
+  practice: PracticePage,
   lessons: LessonsPage,
 };
 

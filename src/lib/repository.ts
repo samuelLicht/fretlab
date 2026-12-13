@@ -5,6 +5,8 @@ import type {
   AmpPresetRecord,
   LessonProgress,
   LessonProgressInput,
+  PracticeSession,
+  PracticeSessionInput,
   Song,
   SongInput,
   TabFile,
@@ -183,6 +185,27 @@ export const presetsRepo: Repository<AmpPresetRecord, AmpPresetInput> = inTauri(
       }),
     })
   : localRepository<AmpPresetRecord, AmpPresetInput>("presets");
+
+export const sessionsRepo: Repository<PracticeSession, PracticeSessionInput> = inTauri()
+  ? sqlRepository<PracticeSession, PracticeSessionInput>({
+      table: "practice_sessions",
+      touchesUpdatedAt: false,
+      columns: {
+        startedAt: "started_at",
+        durationSec: "duration_sec",
+        blocks: "blocks",
+        notes: "notes",
+      },
+      fromRow: (r) => ({
+        id: Number(r.id),
+        startedAt: str(r.started_at),
+        durationSec: Number(r.duration_sec ?? 0),
+        blocks: str(r.blocks) || "[]",
+        notes: str(r.notes),
+        createdAt: str(r.started_at),
+      }),
+    })
+  : localRepository<PracticeSession, PracticeSessionInput>("sessions");
 
 export const lessonProgressRepo: Repository<LessonProgress, LessonProgressInput> = inTauri()
   ? sqlRepository<LessonProgress, LessonProgressInput>({
